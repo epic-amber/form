@@ -646,7 +646,6 @@
   border: none;
   cursor: pointer;
   border-radius: var(--rounded);
-  box-shadow: var(--shadow-3);
 }
 
 .btn-send:hover {
