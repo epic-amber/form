@@ -1,0 +1,153 @@
+/* Time Slots Popup - Figma 1877:28648, compact */
+
+.time-slots-popup {
+  position: absolute;
+  z-index: 1000;
+  background: var(--surface-bright);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-3);
+  padding: 0;
+  width: 344px;
+  box-sizing: border-box;
+}
+
+.time-slots-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: var(--ga-4) var(--ga-4);
+}
+
+.time-slots-title {
+  font-family: var(--font-roboto);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0.08px;
+  color: var(--text-primary);
+  margin: 0;
+  flex: 1;
+}
+
+/* AM/PM chip toggle - pill shape per Figma */
+.time-slots-period-toggle {
+  display: flex;
+  background: var(--accent-overlay);
+  border: 1px solid var(--accent);
+  border-radius: 28px;
+  padding: 1px;
+  height: 30px;
+}
+
+.time-slots-period-btn {
+  font-family: var(--font-roboto);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 19.5px;
+  color: var(--opacity-87);
+  background: transparent;
+  border: none;
+  border-radius: 28px;
+  cursor: pointer;
+  padding: 0 12px;
+  min-width: 56px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.time-slots-period-btn--selected {
+  background: var(--accent);
+  color: var(--surface-bright);
+}
+
+/* Grid - 4 columns, 8px gap, 72px slots per Figma */
+.time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 72px);
+  gap: 8px;
+  padding: 0 var(--ga-4);
+}
+
+.time-slot {
+  width: 72px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-roboto);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.035px;
+  color: var(--opacity-87);
+  background: var(--surface-bright);
+  border: 1px solid var(--opacity-13);
+  border-radius: var(--radius);
+  cursor: pointer;
+  padding: var(--ga-2);
+  box-sizing: border-box;
+}
+
+.time-slot:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.time-slot--selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface-bright);
+}
+
+.time-slot--selected:hover {
+  background: var(--accent);
+}
+
+/* Footer */
+.time-slots-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 13px;
+  padding: var(--ga-4) var(--ga-4);
+}
+
+.time-slots-btn-cancel {
+  font-family: var(--font-roboto);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 28px;
+  letter-spacing: 0;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 var(--ga-3);
+}
+
+.time-slots-btn-cancel:hover {
+  color: var(--opacity-87);
+}
+
+.time-slots-btn-ok {
+  font-family: var(--font-roboto);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 28px;
+  letter-spacing: 0;
+  color: var(--accent);
+  text-transform: uppercase;
+  background: var(--surface-bright);
+  border: 1px solid var(--opacity-13);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  padding: 0 var(--ga-3);
+}
+
+.time-slots-btn-ok:hover {
+  background: var(--accent-overlay);
+}

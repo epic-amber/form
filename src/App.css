@@ -1,0 +1,42 @@
+/* Figma design tokens - exact values */
+:root {
+  --opacity-87: rgba(0, 0, 0, 0.87);
+  --opacity-60: rgba(0, 0, 0, 0.6);
+  --opacity-40: rgba(0, 0, 0, 0.4);
+  --opacity-32: rgba(0, 0, 0, 0.32);
+  --opacity-13: rgba(0, 0, 0, 0.13);
+  --opacity-20: rgba(0, 0, 0, 0.2);
+  --black-high-80: rgba(0, 0, 0, 0.8);
+  --accent: #3296dc;
+  --accent-overlay: rgba(30, 150, 220, 0.05);
+  --text-primary: black;
+  --text-tertiary: #757575;
+  --surface-bright: #FFFFFF;
+  --radius: 4px;
+  --rounded: 4px;
+  /* Spacing: ga-1=4px, ga-2=8px, ga-3=12px, ga-4=16px, ga-5=20px, ga-6=24px, ga-8=32px */
+  --ga-1: 4px;
+  --ga-2: 8px;
+  --ga-3: 12px;
+  --ga-4: 16px;
+  --ga-5: 20px;
+  --ga-6: 24px;
+  --ga-8: 32px;
+  /* Shadows - elevation-1, elevation-3 and elevation-6 */
+  --shadow-1: 0px 1px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+  --shadow-3: 0px 3px 6px 0px rgba(0, 0, 0, 0.14), 0px 4px 8px 0px rgba(0, 0, 0, 0.12);
+  --shadow-6: 0px 6px 12px 0px rgba(0, 0, 0, 0.14), 0px 7px 14px 0px rgba(0, 0, 0, 0.12);
+  --date-picker-selected: #1e96dc;
+  --font-roboto: 'Roboto', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-roboto);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

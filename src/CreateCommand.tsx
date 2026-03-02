@@ -1,0 +1,381 @@
+import { useState, useMemo, useRef } from 'react';
+import './CreateCommand.css';
+import { DatePickerPopup } from './DatePickerPopup';
+import { TimeSlotsPopup } from './TimeSlotsPopup';
+
+type Device = { id: string; name: string };
+type Group = { id: string; name: string; count: number; color: string; devices: Device[] };
+
+const createDevices = (groupId: string, baseName: string, count: number): Device[] =>
+  Array.from({ length: Math.min(count, 6) }, (_, i) => ({
+    id: `${groupId}-device-${i}`,
+    name: `${baseName} ${i + 1}`,
+  }));
+
+const deviceGroups: Group[] = [
+  { id: 'teltonika', name: 'Teltonika', count: 15, color: 'blue', devices: createDevices('teltonika', 'Teltonika', 15) },
+  { id: 'meitrack', name: 'Meitrack', count: 87, color: 'yellow', devices: createDevices('meitrack', 'Meitrack', 87) },
+  { id: 'queclink', name: 'Queclink', count: 145, color: 'red', devices: createDevices('queclink', 'Queclink', 145) },
+  { id: 'navixy', name: 'Navixy', count: 32, color: 'blue', devices: createDevices('navixy', 'Navixy', 32) },
+  { id: 'galileo', name: 'Galileo', count: 56, color: 'yellow', devices: createDevices('galileo', 'Galileo', 56) },
+  { id: 'nogroup', name: 'No group', count: 127, color: 'red', devices: createDevices('nogroup', 'Device', 127) },
+];
+
+function SearchIcon() {
+  return (
+    <svg className="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/>
+    </svg>
+  );
+}
+
+function ExpandIcon() {
+  return (
+    <svg className="expand-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M7 10l5 5 5-5H7z" fill="currentColor"/>
+    </svg>
+  );
+}
+
+function DropdownIcon() {
+  return (
+    <svg className="dropdown-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M7 10l5 5 5-5H7z" fill="currentColor"/>
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/>
+    </svg>
+  );
+}
+
+function Checkbox({
+  checked,
+  indeterminate,
+  onChange,
+  onClick,
+}: {
+  checked: boolean;
+  indeterminate?: boolean;
+  onChange: () => void;
+  onClick?: (e: React.MouseEvent) => void;
+}) {
+  return (
+    <button
+      type="button"
+      className="group-checkbox"
+      onClick={(e) => {
+        onClick?.(e);
+        onChange();
+      }}
+      aria-checked={indeterminate ? 'mixed' : checked}
+      role="checkbox"
+    >
+      <img
+        src={indeterminate || checked ? '/icons/check_box_filled.svg' : '/icons/check_box_default.svg'}
+        alt=""
+        width={18}
+        height={18}
+        style={indeterminate ? { opacity: 0.5 } : undefined}
+      />
+    </button>
+  );
+}
+
+export function CreateCommand() {
+  const [activeTab, setActiveTab] = useState<'all' | 'selected'>('all');
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
+    teltonika: true,
+    meitrack: false,
+    queclink: false,
+    navixy: false,
+    galileo: false,
+    nogroup: false,
+  });
+  const [selectedDeviceIds, setSelectedDeviceIds] = useState<Set<string>>(() => {
+    const initial = new Set<string>();
+    deviceGroups[0].devices.forEach((d) => initial.add(d.id));
+    return initial;
+  });
+  const [searchQuery, setSearchQuery] = useState('');
+  const [command, setCommand] = useState('');
+  const [scheduledTime] = useState('Scheduled time');
+  const [timezone] = useState('(GMT +1:00) CET');
+  const [date, setDate] = useState('02.03.2026');
+  const [time, setTime] = useState('03:00');
+  const [period, setPeriod] = useState<'AM' | 'PM'>('PM');
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [timeSlotsOpen, setTimeSlotsOpen] = useState(false);
+  const dateInputRef = useRef<HTMLDivElement>(null);
+  const timeInputRef = useRef<HTMLDivElement>(null);
+
+  const toggleGroup = (id: string) => {
+    setExpandedGroups((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const toggleDevice = (deviceId: string) => {
+    setSelectedDeviceIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(deviceId)) next.delete(deviceId);
+      else next.add(deviceId);
+      return next;
+    });
+  };
+
+  const toggleGroupSelection = (groupId: string) => {
+    const fullGroup = deviceGroups.find((g) => g.id === groupId)!;
+    const allSelected = fullGroup.devices.every((d) => selectedDeviceIds.has(d.id));
+    setSelectedDeviceIds((prev) => {
+      const next = new Set(prev);
+      if (allSelected) {
+        fullGroup.devices.forEach((d) => next.delete(d.id));
+      } else {
+        fullGroup.devices.forEach((d) => next.add(d.id));
+      }
+      return next;
+    });
+  };
+
+  const selectedCount = selectedDeviceIds.size;
+  const totalCount = deviceGroups.reduce((sum, g) => sum + g.count, 0);
+
+  const filteredGroups = useMemo(() => {
+    const query = searchQuery.toLowerCase().trim();
+    let groups = activeTab === 'all' ? deviceGroups : deviceGroups
+      .map((group) => ({
+        ...group,
+        devices: group.devices.filter((d) => selectedDeviceIds.has(d.id)),
+      }))
+      .filter((group) => group.devices.length > 0);
+
+    if (query) {
+      groups = groups
+        .map((group) => ({
+          ...group,
+          devices: group.name.toLowerCase().includes(query)
+            ? group.devices
+            : group.devices.filter((d) => d.name.toLowerCase().includes(query)),
+        }))
+        .filter((group) => group.devices.length > 0);
+    }
+    return groups;
+  }, [activeTab, selectedDeviceIds, searchQuery]);
+
+  const isGroupSelected = (groupId: string) => {
+    const group = deviceGroups.find((g) => g.id === groupId)!;
+    const selected = group.devices.filter((d) => selectedDeviceIds.has(d.id)).length;
+    if (selected === 0) return false;
+    if (selected === group.devices.length) return true;
+    return 'indeterminate';
+  };
+
+  return (
+    <div className="create-command-modal">
+      <div className="create-command-header">
+        <h2 className="create-command-title">Create command</h2>
+        <button type="button" className="close-btn" aria-label="Close">
+          <CloseIcon />
+        </button>
+      </div>
+
+      <div className="content-container">
+        <div className="tracker-groups">
+          <h3 className="section-title">Select devices</h3>
+          <div className="search-input">
+            <SearchIcon />
+            <input
+              type="text"
+              placeholder="Search devices"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+          <div className="groups-panel">
+            <div className="tablist">
+              <button
+                type="button"
+                className={`tab ${activeTab === 'all' ? 'active' : ''}`}
+                onClick={() => setActiveTab('all')}
+              >
+                ALL ({totalCount})
+              </button>
+              <button
+                type="button"
+                className={`tab ${activeTab === 'selected' ? 'active' : ''}`}
+                onClick={() => setActiveTab('selected')}
+              >
+                SELECTED ({selectedCount})
+              </button>
+            </div>
+            <div className="groups-list">
+              {filteredGroups.length === 0 ? (
+                <div className="groups-list-empty">
+                  {activeTab === 'selected'
+                    ? 'No devices selected'
+                    : searchQuery
+                      ? 'No devices match your search'
+                      : 'No devices'}
+                </div>
+              ) : (
+              filteredGroups.map((group) => (
+                <div key={group.id}>
+                  <div
+                    className={`group-item ${expandedGroups[group.id] ? 'expanded' : 'collapsed'}`}
+                  >
+                    <div className={`group-color ${group.color}`} />
+                    <Checkbox
+                      checked={isGroupSelected(group.id) === true}
+                      indeterminate={isGroupSelected(group.id) === 'indeterminate'}
+                      onChange={() => toggleGroupSelection(group.id)}
+                      onClick={(e) => e.stopPropagation()}
+                    />
+                    <div className="group-header">
+                      <span>{group.name}</span>
+                      <span>
+                        ({activeTab === 'all' ? group.count : group.devices.length})
+                      </span>
+                    </div>
+                    <div
+                      className="expand-icon"
+                      onClick={() => toggleGroup(group.id)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => e.key === 'Enter' && toggleGroup(group.id)}
+                    >
+                      <ExpandIcon />
+                    </div>
+                  </div>
+                  <div
+                    className="group-items-expandable"
+                    style={{
+                      maxHeight: expandedGroups[group.id] ? `${group.devices.length * 48}px` : '0',
+                    }}
+                  >
+                    {group.devices.map((device) => (
+                      <div key={device.id} className="group-item sub-item">
+                        <Checkbox
+                          checked={selectedDeviceIds.has(device.id)}
+                          onChange={() => toggleDevice(device.id)}
+                          onClick={(e) => e.stopPropagation()}
+                        />
+                        <div className="group-header">{device.name}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="inputs-general">
+          <div className="input-group">
+            <h3 className="section-title">Command</h3>
+            <textarea
+              className="command-textarea"
+              placeholder="Enter a command"
+              value={command}
+              onChange={(e) => setCommand(e.target.value)}
+            />
+          </div>
+
+          <div className="input-group">
+            <h3 className="section-title">Schedule</h3>
+            <div className="schedule-inputs">
+              <div className="input-field">
+                <span style={{ flex: 1, color: 'var(--opacity-87)' }}>{scheduledTime}</span>
+                <DropdownIcon />
+              </div>
+
+              <div className="input-field timezone">
+                <div className="timezone-content">
+                  <img src="/icons/globe.svg" alt="" className="icon" />
+                  <span style={{ fontFamily: 'var(--font-roboto)', fontSize: 16, lineHeight: '24px', letterSpacing: '0.08px', color: 'var(--black-high-80)' }}>
+                    {timezone}
+                  </span>
+                </div>
+                <DropdownIcon />
+              </div>
+
+              <div className="date-time-row">
+                <div ref={dateInputRef} className="date-input-wrapper">
+                  <button
+                    type="button"
+                    className="date-input-calendar-btn"
+                    onClick={() => setCalendarOpen(true)}
+                    aria-label="Open calendar"
+                  >
+                    <img src="/icons/calendar.svg" alt="" className="icon" />
+                  </button>
+                  <input
+                    type="text"
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    placeholder="DD.MM.YYYY"
+                  />
+                </div>
+                <div
+                  ref={timeInputRef}
+                  className="time-input-wrapper"
+                  onClick={() => setTimeSlotsOpen(true)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === 'Enter' && setTimeSlotsOpen(true)}
+                >
+                  <input
+                    type="text"
+                    className="time-value"
+                    value={time}
+                    onChange={(e) => setTime(e.target.value)}
+                    onClick={(e) => e.stopPropagation()}
+                  />
+                  <div className="am-pm-chip" onClick={(e) => e.stopPropagation()}>
+                    <span onClick={() => setPeriod(period === 'AM' ? 'PM' : 'AM')} role="button" tabIndex={0}>
+                      {period}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {calendarOpen && (
+        <DatePickerPopup
+          value={date}
+          onChange={setDate}
+          onClose={() => setCalendarOpen(false)}
+          anchorRef={dateInputRef}
+        />
+      )}
+
+      {timeSlotsOpen && (
+        <TimeSlotsPopup
+          value={time}
+          period={period}
+          onChange={(t, p) => {
+            setTime(t);
+            setPeriod(p);
+          }}
+          onClose={() => setTimeSlotsOpen(false)}
+          anchorRef={timeInputRef}
+        />
+      )}
+
+      <div className="buttons-footer">
+        <button type="button" className="btn-reset">
+          RESET
+        </button>
+        <button type="button" className="btn-send">
+          SEND COMMAND
+        </button>
+      </div>
+    </div>
+  );
+}
