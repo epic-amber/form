@@ -31,14 +31,14 @@
   flex: 1;
 }
 
-/* AM/PM chip toggle - pill shape per Figma */
+/* AM/PM chip toggle - pill shape */
 .time-slots-period-toggle {
   display: flex;
-  background: var(--accent-overlay);
+  background: var(--surface-bright);
   border: 1px solid var(--accent);
   border-radius: 28px;
-  padding: 1px;
   height: 30px;
+  overflow: hidden;
 }
 
 .time-slots-period-btn {
@@ -47,9 +47,9 @@
   font-size: 13px;
   line-height: 19.5px;
   color: var(--opacity-87);
-  background: transparent;
+  background: var(--surface-bright);
   border: none;
-  border-radius: 28px;
+  border-radius: 27px;
   cursor: pointer;
   padding: 0 12px;
   min-width: 56px;
@@ -146,6 +146,7 @@
   border-radius: var(--rounded);
   cursor: pointer;
   padding: 0 var(--ga-3);
+  min-width: 77px;
 }
 
 .time-slots-btn-ok:hover {

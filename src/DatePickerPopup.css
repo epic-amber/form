@@ -147,6 +147,7 @@
   border-radius: var(--rounded);
   cursor: pointer;
   padding: 0 var(--ga-3);
+  min-width: 77px;
 }
 
 .date-picker-btn-ok:hover {

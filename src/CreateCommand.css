@@ -121,7 +121,6 @@
 .groups-panel {
   flex: 0 1 auto;
   min-height: 0;
-  max-height: 100%;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--opacity-13);
@@ -130,7 +129,7 @@
   background: var(--surface-bright);
 }
 
-/* Scrollable groups list - sizes to content, scrolls when overflow */
+/* Scrollable groups list - ends at last item, scrolls when overflow */
 .groups-list {
   flex: 0 1 auto;
   height: fit-content;
@@ -140,21 +139,21 @@
   overflow-x: hidden;
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+  scrollbar-color: rgba(0, 0, 0, 0.2) rgba(0, 0, 0, 0.05);
 }
 
-/* Minimal scrollbar - always visible, seamless design (WebKit) */
+/* Minimal scrollbar - track visible 5%, same width as thumb */
 .groups-list::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 
 .groups-list::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.04);
+  background: rgba(0, 0, 0, 0.05);
 }
 
 .groups-list::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.2);
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 .groups-list::-webkit-scrollbar-thumb:hover {
@@ -162,6 +161,10 @@
 }
 
 .groups-list-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
   padding: var(--ga-6);
   font-family: var(--font-roboto);
   font-size: 14px;
@@ -171,6 +174,7 @@
 
 /* Tablist - h 48px */
 .tablist {
+  flex-shrink: 0;
   display: flex;
   border-bottom: 1px solid var(--opacity-13);
   height: 48px;
@@ -251,7 +255,7 @@
 .group-item .group-color.red { background: #e74c3c; }
 
 .group-item.sub-item {
-  padding-left: 48px;
+  padding: var(--ga-3) var(--ga-3) var(--ga-3) 16px;
 }
 
 .group-item.sub-item .group-color {
@@ -303,13 +307,26 @@
 .expand-icon {
   width: 24px;
   height: 24px;
+  min-width: 24px;
+  min-height: 24px;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   color: rgba(0, 0, 0, 0.4);
 }
 
-.group-item.expanded .expand-icon {
+.expand-icon svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: block;
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.group-item.expanded .expand-icon svg {
   transform: rotate(180deg);
 }
 
@@ -372,6 +389,23 @@
   min-width: 0;
 }
 
+/* Schedule type - clickable dropdown */
+.input-field.schedule-type {
+  cursor: pointer;
+  transition: border-radius 0.15s ease, border-color 0.15s ease;
+}
+
+.input-field.schedule-type:hover {
+  border-color: var(--opacity-40);
+}
+
+/* When dropdown open - seamless connection (no bottom radius) */
+.input-field.schedule-type.schedule-type-open {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-color: var(--opacity-13);
+}
+
 /* Input fields - h 56px, min-h 52px, padding 8px 12px, border 1.5px, gap 12px */
 .input-field {
   display: flex;
@@ -392,6 +426,18 @@
   border: 1px solid var(--opacity-20);
   padding: var(--ga-4);
   gap: 24px;
+  cursor: pointer;
+  transition: border-radius 0.15s ease, border-color 0.15s ease;
+}
+
+.input-field.timezone:hover {
+  border-color: var(--opacity-40);
+}
+
+.input-field.timezone.timezone-open {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-color: var(--opacity-20);
 }
 
 .input-field.timezone .timezone-content {

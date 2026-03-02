@@ -1,7 +1,9 @@
-import { useState, useMemo, useRef } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import './CreateCommand.css';
 import { DatePickerPopup } from './DatePickerPopup';
 import { TimeSlotsPopup } from './TimeSlotsPopup';
+import { TimezonePopup } from './TimezonePopup';
+import { ScheduleTypePopup } from './ScheduleTypePopup';
 
 type Device = { id: string; name: string };
 type Group = { id: string; name: string; count: number; color: string; devices: Device[] };
@@ -103,15 +105,27 @@ export function CreateCommand() {
   });
   const [searchQuery, setSearchQuery] = useState('');
   const [command, setCommand] = useState('');
-  const [scheduledTime] = useState('Scheduled time');
-  const [timezone] = useState('(GMT +1:00) CET');
+  const [scheduleType, setScheduleType] = useState<'send_now' | 'scheduled'>('send_now');
+  const [timezone, setTimezone] = useState('(GMT +1:00) CET');
   const [date, setDate] = useState('02.03.2026');
   const [time, setTime] = useState('03:00');
   const [period, setPeriod] = useState<'AM' | 'PM'>('PM');
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [timeSlotsOpen, setTimeSlotsOpen] = useState(false);
+  const [timezoneOpen, setTimezoneOpen] = useState(false);
+  const [scheduleTypeOpen, setScheduleTypeOpen] = useState(false);
   const dateInputRef = useRef<HTMLDivElement>(null);
   const timeInputRef = useRef<HTMLDivElement>(null);
+  const timezoneInputRef = useRef<HTMLDivElement>(null);
+  const scheduleTypeInputRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (scheduleType === 'send_now') {
+      setCalendarOpen(false);
+      setTimeSlotsOpen(false);
+      setTimezoneOpen(false);
+    }
+  }, [scheduleType]);
 
   const toggleGroup = (id: string) => {
     setExpandedGroups((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -287,12 +301,30 @@ export function CreateCommand() {
           <div className="input-group">
             <h3 className="section-title">Schedule</h3>
             <div className="schedule-inputs">
-              <div className="input-field">
-                <span style={{ flex: 1, color: 'var(--opacity-87)' }}>{scheduledTime}</span>
+              <div
+                ref={scheduleTypeInputRef}
+                className={`input-field schedule-type${scheduleTypeOpen ? ' schedule-type-open' : ''}`}
+                onClick={() => setScheduleTypeOpen(true)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => e.key === 'Enter' && setScheduleTypeOpen(true)}
+              >
+                <span style={{ flex: 1, color: 'var(--opacity-87)' }}>
+                  {scheduleType === 'send_now' ? 'Send now' : 'Scheduled time'}
+                </span>
                 <DropdownIcon />
               </div>
 
-              <div className="input-field timezone">
+              {scheduleType === 'scheduled' && (
+                <>
+              <div
+                ref={timezoneInputRef}
+                className={`input-field timezone${timezoneOpen ? ' timezone-open' : ''}`}
+                onClick={() => setTimezoneOpen(true)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => e.key === 'Enter' && setTimezoneOpen(true)}
+              >
                 <div className="timezone-content">
                   <img src="/icons/globe.svg" alt="" className="icon" />
                   <span style={{ fontFamily: 'var(--font-roboto)', fontSize: 16, lineHeight: '24px', letterSpacing: '0.08px', color: 'var(--black-high-80)' }}>
@@ -341,10 +373,21 @@ export function CreateCommand() {
                   </div>
                 </div>
               </div>
+                </>
+              )}
             </div>
           </div>
         </div>
       </div>
+
+      {scheduleTypeOpen && (
+        <ScheduleTypePopup
+          value={scheduleType}
+          onChange={setScheduleType}
+          onClose={() => setScheduleTypeOpen(false)}
+          anchorRef={scheduleTypeInputRef}
+        />
+      )}
 
       {calendarOpen && (
         <DatePickerPopup
@@ -365,6 +408,15 @@ export function CreateCommand() {
           }}
           onClose={() => setTimeSlotsOpen(false)}
           anchorRef={timeInputRef}
+        />
+      )}
+
+      {timezoneOpen && (
+        <TimezonePopup
+          value={timezone}
+          onChange={setTimezone}
+          onClose={() => setTimezoneOpen(false)}
+          anchorRef={timezoneInputRef}
         />
       )}
 
