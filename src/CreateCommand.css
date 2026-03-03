@@ -66,7 +66,7 @@
   overflow-x: hidden;
 }
 
-/* Left section - Select devices, search, groups - fixed 350px */
+/* Left section - Select devices, search, groups - fixed 350px, hugs parent height */
 .tracker-groups {
   flex: 0 0 350px;
   width: 350px;
@@ -74,6 +74,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--ga-5);
+  align-self: stretch;
+  height: 100%;
 }
 
 /* body-1 medium: 16px, line-height 22, letter-spacing 0.08px */
@@ -123,9 +125,8 @@
 }
 
 .groups-panel {
-  flex: 0 0 370px;
-  height: 370px;
-  min-height: 370px;
+  flex: 1 1 0;
+  min-height: 96px;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--opacity-13);
@@ -134,10 +135,11 @@
   background: var(--surface-bright);
 }
 
-/* Scrollable groups list - fixed height, scrolls when overflow */
+/* Scrollable groups list - hugs content when short, scrolls when overflow */
 .groups-list {
-  flex: 1 1 0;
-  min-height: 320px;
+  flex: 0 1 auto;
+  max-height: calc(100% - 48px); /* 48px = tablist height; prevents overflow when many items */
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   scroll-behavior: smooth;
