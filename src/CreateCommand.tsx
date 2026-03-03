@@ -1,7 +1,6 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import './CreateCommand.css';
 import { DatePickerPopup } from './DatePickerPopup';
-import { TimeSlotsPopup } from './TimeSlotsPopup';
 import { TimezonePopup } from './TimezonePopup';
 import { ScheduleTypePopup } from './ScheduleTypePopup';
 import { CommandExpandPopup } from './CommandExpandPopup';
@@ -118,19 +117,16 @@ export function CreateCommand() {
   const [time, setTime] = useState('03:00');
   const [period, setPeriod] = useState<'AM' | 'PM'>('PM');
   const [calendarOpen, setCalendarOpen] = useState(false);
-  const [timeSlotsOpen, setTimeSlotsOpen] = useState(false);
   const [timezoneOpen, setTimezoneOpen] = useState(false);
   const [scheduleTypeOpen, setScheduleTypeOpen] = useState(false);
   const [commandExpandOpen, setCommandExpandOpen] = useState(false);
   const dateInputRef = useRef<HTMLDivElement>(null);
-  const timeInputRef = useRef<HTMLDivElement>(null);
   const timezoneInputRef = useRef<HTMLDivElement>(null);
   const scheduleTypeInputRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (scheduleType === 'send_now') {
       setCalendarOpen(false);
-      setTimeSlotsOpen(false);
       setTimezoneOpen(false);
     }
   }, [scheduleType]);
@@ -214,7 +210,6 @@ export function CreateCommand() {
     setTime('03:00');
     setPeriod('PM');
     setCalendarOpen(false);
-    setTimeSlotsOpen(false);
     setTimezoneOpen(false);
     setScheduleTypeOpen(false);
     setCommandExpandOpen(false);
@@ -393,14 +388,7 @@ export function CreateCommand() {
                     placeholder="DD.MM.YYYY"
                   />
                 </div>
-                <div
-                  ref={timeInputRef}
-                  className="time-input-wrapper"
-                  onClick={() => setTimeSlotsOpen(true)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => e.key === 'Enter' && setTimeSlotsOpen(true)}
-                >
+                <div className="time-input-wrapper">
                   <input
                     type="text"
                     className="time-value"
@@ -450,19 +438,6 @@ export function CreateCommand() {
           onChange={setDate}
           onClose={() => setCalendarOpen(false)}
           anchorRef={dateInputRef}
-        />
-      )}
-
-      {timeSlotsOpen && (
-        <TimeSlotsPopup
-          value={time}
-          period={period}
-          onChange={(t, p) => {
-            setTime(t);
-            setPeriod(p);
-          }}
-          onClose={() => setTimeSlotsOpen(false)}
-          anchorRef={timeInputRef}
         />
       )}
 

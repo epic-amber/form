@@ -592,7 +592,7 @@
   background: transparent;
 }
 
-/* Time input - 132px per design, clickable to open time slots */
+/* Time input - 132px per design, manual input */
 .time-input-wrapper {
   display: flex;
   align-items: center;
@@ -607,7 +607,6 @@
   border-radius: var(--rounded);
   background: var(--surface-bright);
   box-sizing: border-box;
-  cursor: pointer;
 }
 
 .time-input-wrapper .time-value {
@@ -623,7 +622,7 @@
   flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
-  cursor: pointer;
+  cursor: text;
 }
 
 
