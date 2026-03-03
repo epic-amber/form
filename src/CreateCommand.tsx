@@ -4,6 +4,7 @@ import { DatePickerPopup } from './DatePickerPopup';
 import { TimeSlotsPopup } from './TimeSlotsPopup';
 import { TimezonePopup } from './TimezonePopup';
 import { ScheduleTypePopup } from './ScheduleTypePopup';
+import { CommandExpandPopup } from './CommandExpandPopup';
 
 type Device = { id: string; name: string };
 type Group = { id: string; name: string; count: number; color: string; devices: Device[] };
@@ -49,8 +50,14 @@ function DropdownIcon() {
 
 function CloseIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/>
+    <img src="/icons/close.svg" alt="" width={24} height={24} className="close-icon" />
+  );
+}
+
+function ExpandToFullIcon() {
+  return (
+    <svg className="expand-to-full-icon" viewBox="0 -960 960 960" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M240-240v-240h72v168h168v72H240Zm408-240v-168H480v-72h240v240h-72Z" fill="currentColor"/>
     </svg>
   );
 }
@@ -114,6 +121,7 @@ export function CreateCommand() {
   const [timeSlotsOpen, setTimeSlotsOpen] = useState(false);
   const [timezoneOpen, setTimezoneOpen] = useState(false);
   const [scheduleTypeOpen, setScheduleTypeOpen] = useState(false);
+  const [commandExpandOpen, setCommandExpandOpen] = useState(false);
   const dateInputRef = useRef<HTMLDivElement>(null);
   const timeInputRef = useRef<HTMLDivElement>(null);
   const timezoneInputRef = useRef<HTMLDivElement>(null);
@@ -185,6 +193,31 @@ export function CreateCommand() {
     if (selected === 0) return false;
     if (selected === group.devices.length) return true;
     return 'indeterminate';
+  };
+
+  const handleReset = () => {
+    setActiveTab('all');
+    setExpandedGroups({
+      teltonika: false,
+      meitrack: false,
+      queclink: false,
+      navixy: false,
+      galileo: false,
+      nogroup: false,
+    });
+    setSelectedDeviceIds(new Set());
+    setSearchQuery('');
+    setCommand('');
+    setScheduleType('send_now');
+    setTimezone('(GMT +1:00) CET');
+    setDate('02.03.2026');
+    setTime('03:00');
+    setPeriod('PM');
+    setCalendarOpen(false);
+    setTimeSlotsOpen(false);
+    setTimezoneOpen(false);
+    setScheduleTypeOpen(false);
+    setCommandExpandOpen(false);
   };
 
   return (
@@ -290,12 +323,22 @@ export function CreateCommand() {
         <div className="inputs-general">
           <div className="input-group">
             <h3 className="section-title">Command</h3>
-            <textarea
-              className="command-textarea"
-              placeholder="Enter a command"
-              value={command}
-              onChange={(e) => setCommand(e.target.value)}
-            />
+            <div className="command-textarea-wrapper">
+              <textarea
+                className="command-textarea"
+                placeholder="Enter a command"
+                value={command}
+                onChange={(e) => setCommand(e.target.value)}
+              />
+              <button
+                type="button"
+                className="command-expand-btn"
+                onClick={() => setCommandExpandOpen(true)}
+                aria-label="Expand to larger input"
+              >
+                <ExpandToFullIcon />
+              </button>
+            </div>
           </div>
 
           <div className="input-group">
@@ -335,15 +378,14 @@ export function CreateCommand() {
               </div>
 
               <div className="date-time-row">
-                <div ref={dateInputRef} className="date-input-wrapper">
-                  <button
-                    type="button"
-                    className="date-input-calendar-btn"
-                    onClick={() => setCalendarOpen(true)}
-                    aria-label="Open calendar"
-                  >
+                <div
+                  ref={dateInputRef}
+                  className="date-input-wrapper"
+                  onClick={() => setCalendarOpen(true)}
+                >
+                  <span className="date-input-calendar-btn" aria-hidden>
                     <img src="/icons/calendar.svg" alt="" className="icon" />
-                  </button>
+                  </span>
                   <input
                     type="text"
                     value={date}
@@ -364,12 +406,9 @@ export function CreateCommand() {
                     className="time-value"
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    onClick={(e) => e.stopPropagation()}
                   />
-                  <div className="am-pm-chip" onClick={(e) => e.stopPropagation()}>
-                    <span onClick={() => setPeriod(period === 'AM' ? 'PM' : 'AM')} role="button" tabIndex={0}>
-                      {period}
-                    </span>
+                  <div className="am-pm-chip">
+                    <span>{period}</span>
                   </div>
                 </div>
               </div>
@@ -420,8 +459,16 @@ export function CreateCommand() {
         />
       )}
 
+      {commandExpandOpen && (
+        <CommandExpandPopup
+          value={command}
+          onSave={setCommand}
+          onClose={() => setCommandExpandOpen(false)}
+        />
+      )}
+
       <div className="buttons-footer">
-        <button type="button" className="btn-reset">
+        <button type="button" className="btn-reset" onClick={handleReset}>
           RESET
         </button>
         <button type="button" className="btn-send">

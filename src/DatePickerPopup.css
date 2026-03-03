@@ -4,9 +4,10 @@
   position: absolute;
   z-index: 1000;
   background: var(--surface-bright);
-  border: 1.5px solid var(--accent);
+  border: none;
   border-radius: var(--radius);
-  box-shadow: var(--shadow-1);
+  outline: none;
+  box-shadow: var(--shadow-3);
   padding: var(--ga-5) var(--ga-5) 0;
   width: 306px;
   box-sizing: border-box;

@@ -47,11 +47,11 @@ function getCalendarDays(year: number, month: number): { date: Date; isCurrentMo
   for (let d = 1; d <= daysInMonth; d++) {
     result.push({ date: new Date(year, month, d), isCurrentMonth: true });
   }
-  const remaining = 42 - result.length;
+  const remaining = Math.max(0, 35 - result.length); /* 5 weeks instead of 6 */
   for (let d = 1; d <= remaining; d++) {
     result.push({ date: new Date(year, month + 1, d), isCurrentMonth: false });
   }
-  return result;
+  return result.slice(0, 35);
 }
 
 type Props = {
@@ -131,7 +131,7 @@ export function DatePickerPopup({ value, onChange, onClose, anchorRef }: Props) 
       const rect = anchorRef.current.getBoundingClientRect();
       setPosition({
         right: window.innerWidth - rect.right,
-        bottom: window.innerHeight - rect.top + 4,
+        bottom: window.innerHeight - rect.top + 20,
       });
     }
   }, []);

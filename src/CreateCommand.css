@@ -4,11 +4,11 @@
   display: flex;
   flex-direction: column;
   height: 673px;
+  width: 850px;
   background: var(--surface-bright);
   border-radius: var(--radius);
   box-shadow: var(--shadow-3);
   overflow: hidden;
-  max-width: 900px;
   margin: 40px auto;
 }
 
@@ -49,6 +49,10 @@
   color: var(--opacity-87);
 }
 
+.close-btn .close-icon {
+  display: block;
+}
+
 .close-btn:hover {
   opacity: 0.8;
 }
@@ -62,14 +66,14 @@
   overflow-x: hidden;
 }
 
-/* Left section - Select devices */
+/* Left section - Select devices, search, groups - fixed 350px */
 .tracker-groups {
-  flex: 1;
+  flex: 0 0 350px;
+  width: 350px;
   min-height: 0;
   display: flex;
   flex-direction: column;
   gap: var(--ga-5);
-  min-width: 0;
 }
 
 /* body-1 medium: 16px, line-height 22, letter-spacing 0.08px */
@@ -340,13 +344,14 @@
   transition: opacity 0.2s ease;
 }
 
-/* Right section - Command & Schedule, gap 28px */
+/* Right section - Command & Schedule, fills remaining space */
 .inputs-general {
   flex: 1;
+  min-width: 0;
+  height: 442px;
   display: flex;
   flex-direction: column;
   gap: 28px;
-  min-width: 0;
 }
 
 .input-group {
@@ -354,13 +359,22 @@
   flex-direction: column;
   gap: var(--ga-5);
   min-width: 0;
+  width: 100%;
 }
 
-/* Command textarea - body-1: 16px, line-height 22, min-height 60px */
+/* Command textarea wrapper - position relative for expand icon */
+.command-textarea-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* Command textarea - body-1: 16px, line-height 22, height 115px, scroll when long */
 .command-textarea {
   width: 100%;
+  height: 115px;
   min-height: 60px;
   padding: var(--ga-4);
+  padding-right: 40px;
   border: 1px solid var(--opacity-13);
   border-radius: var(--radius);
   font-family: var(--font-roboto);
@@ -368,8 +382,41 @@
   line-height: 22px;
   letter-spacing: 0.08px;
   color: var(--opacity-87);
-  resize: vertical;
+  resize: none;
   outline: none;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Expand icon - bottom-right corner, replaces resize handle */
+.command-expand-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.4);
+  transition: color 0.15s ease;
+}
+
+.command-expand-btn:hover {
+  color: var(--opacity-87);
+}
+
+.expand-to-full-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+  color: var(--opacity-40);
 }
 
 .command-textarea::placeholder {
@@ -381,12 +428,13 @@
   border-color: var(--accent);
 }
 
-/* Schedule inputs - gap 20px */
+/* Schedule inputs - gap 20px, fill width */
 .schedule-inputs {
   display: flex;
   flex-direction: column;
   gap: var(--ga-5);
   min-width: 0;
+  width: 100%;
 }
 
 /* Schedule type - clickable dropdown */
@@ -491,14 +539,14 @@
   width: 100%;
 }
 
-/* Date input - 150px per design */
+/* Date input - 150px per design, clickable to open calendar */
 .date-input-wrapper {
   flex: 0 0 150px;
   width: 150px;
   max-width: 150px;
   display: flex;
   align-items: center;
-  gap: var(--ga-3);
+  gap: var(--ga-2);
   height: 56px;
   min-height: 52px;
   padding: var(--ga-2) var(--ga-3);
@@ -506,6 +554,7 @@
   border-radius: var(--rounded);
   background: var(--surface-bright);
   box-sizing: border-box;
+  cursor: pointer;
 }
 
 .date-input-wrapper .icon {
@@ -574,12 +623,9 @@
   flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
-  cursor: text;
+  cursor: pointer;
 }
 
-.time-input-wrapper:hover .time-value {
-  border-bottom-color: rgba(0, 0, 0, 0.2);
-}
 
 /* PM chip - compact to fit in 132px time field */
 .am-pm-chip {
