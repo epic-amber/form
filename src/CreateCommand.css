@@ -1,0 +1,699 @@
+/* Create Command Modal - 1:1 Figma design implementation */
+
+.create-command-modal {
+  display: flex;
+  flex-direction: column;
+  height: 673px;
+  width: 850px;
+  background: var(--surface-bright);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+  margin: 40px auto;
+}
+
+/* Content area - flex to fill space */
+.create-command-modal .content-container {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Header - H2 semibold, elevation-6 */
+.create-command-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ga-6);
+  border-right: 1px solid var(--opacity-13);
+}
+
+.create-command-title {
+  font-family: var(--font-roboto);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--opacity-87);
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--opacity-87);
+}
+
+.close-btn .close-icon {
+  display: block;
+}
+
+.close-btn:hover {
+  opacity: 0.8;
+}
+
+/* Content - gap 32px, padding 16px 24px */
+.content-container {
+  display: flex;
+  gap: var(--ga-8);
+  padding: var(--ga-4) var(--ga-6);
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* Left section - Select devices, search, groups - fixed 350px */
+.tracker-groups {
+  flex: 0 0 350px;
+  width: 350px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ga-5);
+}
+
+/* body-1 medium: 16px, line-height 22, letter-spacing 0.08px */
+.section-title {
+  font-family: var(--font-roboto);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0.08px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Search - h 39px, px 16px, py 12px, gap 24px */
+.search-input {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 39px;
+  padding: var(--ga-3) var(--ga-4);
+  border: 1px solid var(--opacity-13);
+  border-radius: var(--radius);
+  background: var(--surface-bright);
+}
+
+.search-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: var(--font-roboto);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.08px;
+  color: var(--opacity-87);
+  background: transparent;
+}
+
+.search-input input::placeholder {
+  color: var(--opacity-32);
+}
+
+.search-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--opacity-40);
+}
+
+.groups-panel {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--opacity-13);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  background: var(--surface-bright);
+}
+
+/* Scrollable groups list - ends at last item, scrolls when overflow */
+.groups-list {
+  flex: 0 1 auto;
+  height: fit-content;
+  max-height: 320px;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) rgba(0, 0, 0, 0.05);
+}
+
+/* Minimal scrollbar - track visible 5%, same width as thumb */
+.groups-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.groups-list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.groups-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+.groups-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.groups-list-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--ga-6);
+  font-family: var(--font-roboto);
+  font-size: 14px;
+  color: var(--opacity-60);
+  text-align: center;
+}
+
+/* Tablist - h 48px */
+.tablist {
+  flex-shrink: 0;
+  display: flex;
+  border-bottom: 1px solid var(--opacity-13);
+  height: 48px;
+}
+
+/* Tab - body-2 medium: 14px, letter-spacing 1.25px, uppercase */
+.tab {
+  padding: 0 var(--ga-4);
+  font-family: var(--font-roboto);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.25px;
+  text-transform: uppercase;
+  color: var(--opacity-87);
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.tab.active {
+  border-bottom: 2px solid var(--opacity-87);
+}
+
+.tab:hover:not(.active) {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Group items - padding 12px, gap 20px, +4px left for color bar */
+.group-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ga-5);
+  padding: var(--ga-3) var(--ga-3) var(--ga-3) 16px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+/* Divider - 1px 13% opacity between each element */
+.group-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.13);
+}
+
+/* No divider after last item - removes extra empty space at bottom */
+.groups-list .group-item:last-child::after {
+  display: none;
+}
+
+.group-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.group-item.expanded {
+  background: transparent;
+}
+
+.group-item .group-color {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 0 2px 2px 0;
+}
+
+.group-item .group-color.blue { background: #3296dc; }
+.group-item .group-color.yellow { background: #f5a623; }
+.group-item .group-color.red { background: #e74c3c; }
+
+.group-item.sub-item {
+  padding: var(--ga-3) var(--ga-3) var(--ga-3) 16px;
+}
+
+.group-item.sub-item .group-color {
+  display: none;
+}
+
+.group-item.sub-item .expand-icon {
+  display: none;
+}
+
+.group-checkbox {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.group-checkbox img {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* Group header - body-2: 14px, line-height 20, tracking 0.035px */
+.group-header {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--ga-1);
+  font-family: var(--font-roboto);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.035px;
+  color: var(--opacity-87);
+  font-weight: 500;
+}
+
+.group-item.sub-item .group-header {
+  font-weight: 400;
+  color: var(--opacity-60);
+}
+
+.expand-icon {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.expand-icon svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: block;
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.group-item.expanded .expand-icon svg {
+  transform: rotate(180deg);
+}
+
+/* Smooth expand/collapse animation for group sub-items */
+.group-items-expandable {
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.group-item.sub-item {
+  transition: opacity 0.2s ease;
+}
+
+/* Right section - Command & Schedule, fills remaining space */
+.inputs-general {
+  flex: 1;
+  min-width: 0;
+  height: 442px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ga-5);
+  min-width: 0;
+  width: 100%;
+}
+
+/* Command textarea wrapper - position relative for expand icon */
+.command-textarea-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* Command textarea - body-1: 16px, line-height 22, height 115px, scroll when long */
+.command-textarea {
+  width: 100%;
+  height: 115px;
+  min-height: 60px;
+  padding: var(--ga-4);
+  padding-right: 40px;
+  border: 1px solid var(--opacity-13);
+  border-radius: var(--radius);
+  font-family: var(--font-roboto);
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0.08px;
+  color: var(--opacity-87);
+  resize: none;
+  outline: none;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Expand icon - bottom-right corner, replaces resize handle */
+.command-expand-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.4);
+  transition: color 0.15s ease;
+}
+
+.command-expand-btn:hover {
+  color: var(--opacity-87);
+}
+
+.expand-to-full-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+  color: var(--opacity-40);
+}
+
+.command-textarea::placeholder {
+  color: var(--text-tertiary);
+  opacity: 0.8;
+}
+
+.command-textarea:focus {
+  border-color: var(--accent);
+}
+
+/* Schedule inputs - gap 20px, fill width */
+.schedule-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ga-5);
+  min-width: 0;
+  width: 100%;
+}
+
+/* Schedule type - clickable dropdown */
+.input-field.schedule-type {
+  cursor: pointer;
+  transition: border-radius 0.15s ease, border-color 0.15s ease;
+}
+
+.input-field.schedule-type:hover {
+  border-color: var(--opacity-40);
+}
+
+/* When dropdown open - seamless connection (no bottom radius) */
+.input-field.schedule-type.schedule-type-open {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-color: var(--opacity-13);
+}
+
+/* Input fields - h 56px, min-h 52px, padding 8px 12px, border 1.5px, gap 12px */
+.input-field {
+  display: flex;
+  align-items: center;
+  gap: var(--ga-3);
+  height: 56px;
+  min-height: 52px;
+  padding: var(--ga-2) var(--ga-3);
+  border: 1.5px solid var(--opacity-13);
+  border-radius: var(--rounded);
+  background: var(--surface-bright);
+}
+
+/* Timezone - border 1px rgba(0,0,0,0.2), padding 16px, gap 24px */
+.input-field.timezone {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--opacity-20);
+  padding: var(--ga-4);
+  gap: 24px;
+  cursor: pointer;
+  transition: border-radius 0.15s ease, border-color 0.15s ease;
+}
+
+.input-field.timezone:hover {
+  border-color: var(--opacity-40);
+}
+
+.input-field.timezone.timezone-open {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-color: var(--opacity-20);
+}
+
+.input-field.timezone .timezone-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 220px;
+}
+
+.input-field.timezone .dropdown-icon {
+  margin-left: auto;
+}
+
+
+.input-field .icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--opacity-40);
+}
+
+.input-field input,
+.input-field select {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: var(--font-roboto);
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0.08px;
+  color: var(--opacity-87);
+  background: transparent;
+}
+
+/* Dropdown icons - consistent color (opacity-40) across all instances */
+.dropdown-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: block;
+  align-self: center;
+  color: rgba(0, 0, 0, 0.4);
+}
+
+/* Date-time row - gap 20px (ga-5) per Figma */
+.date-time-row {
+  display: flex;
+  gap: var(--ga-5);
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Date input - 150px per design, clickable to open calendar */
+.date-input-wrapper {
+  flex: 0 0 150px;
+  width: 150px;
+  max-width: 150px;
+  display: flex;
+  align-items: center;
+  gap: var(--ga-2);
+  height: 56px;
+  min-height: 52px;
+  padding: var(--ga-2) var(--ga-3);
+  border: 1.5px solid var(--opacity-13);
+  border-radius: var(--rounded);
+  background: var(--surface-bright);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.date-input-wrapper .icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--opacity-40);
+}
+
+.date-input-calendar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.date-input-calendar-btn:hover .icon {
+  color: var(--opacity-87);
+}
+
+.date-input-wrapper input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-family: var(--font-roboto);
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0.08px;
+  color: var(--opacity-87);
+  background: transparent;
+}
+
+/* Time input - 132px per design, manual input */
+.time-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--ga-3);
+  height: 56px;
+  min-height: 52px;
+  flex: 0 0 132px;
+  width: 132px;
+  max-width: 132px;
+  padding: var(--ga-2) var(--ga-3);
+  border: 1px solid var(--opacity-13);
+  border-radius: var(--rounded);
+  background: var(--surface-bright);
+  box-sizing: border-box;
+}
+
+.time-input-wrapper .time-value {
+  font-family: var(--font-roboto);
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0.08px;
+  color: var(--opacity-87);
+  outline: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  cursor: text;
+}
+
+
+/* PM chip - compact to fit in 132px time field */
+.am-pm-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  height: 28px;
+  min-width: 36px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 14px;
+  background: #EEEEEE;
+  cursor: pointer;
+}
+
+.am-pm-chip span {
+  font-family: var(--font-roboto);
+  font-size: 13px;
+  line-height: 19.5px;
+  color: rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+/* Footer - v-btn: 14px, line-height 36, padding, gap 13px */
+.buttons-footer {
+  flex-shrink: 0;
+  display: flex;
+  gap: 13px;
+  justify-content: flex-end;
+  padding: var(--ga-6);
+}
+
+.btn-reset {
+  padding: 0 var(--ga-2);
+  font-family: var(--font-roboto);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 36px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--rounded);
+}
+
+.btn-reset:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Primary button - padding left 16px, right 20px (optical compensation) */
+.btn-send {
+  padding: 0 var(--ga-4);
+  padding-right: 20px;
+  font-family: var(--font-roboto);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 36px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: white;
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+  border-radius: var(--rounded);
+}
+
+.btn-send:hover {
+  background: #3296DC;
+}

@@ -1,0 +1,71 @@
+/* Schedule Type Dropdown - seamless continuation of form, smooth */
+
+.schedule-type-popup {
+  z-index: 1000;
+  background: var(--surface-bright);
+  border: 1.5px solid var(--opacity-13);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  box-sizing: border-box;
+  animation: schedule-dropdown-in 0.2s ease-out;
+}
+
+@keyframes schedule-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.schedule-type-popup-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--ga-3) var(--ga-3) var(--ga-3) 16px;
+  border: none;
+  background: var(--surface-bright);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-roboto);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.035px;
+  font-weight: 400;
+  color: var(--opacity-60);
+  transition: background 0.15s ease;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.schedule-type-popup-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.13);
+}
+
+.schedule-type-popup-item:last-child::after {
+  display: none;
+}
+
+.schedule-type-popup-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.schedule-type-popup-item--selected {
+  color: var(--opacity-87);
+  font-weight: 500;
+}
+
+.schedule-type-popup-item--selected:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
