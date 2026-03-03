@@ -407,7 +407,23 @@ export function CreateCommand() {
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
                   />
-                  <div className="am-pm-chip">
+                  <div
+                    className="am-pm-chip"
+                    role="button"
+                    tabIndex={0}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setPeriod((p) => (p === 'AM' ? 'PM' : 'AM'));
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setPeriod((p) => (p === 'AM' ? 'PM' : 'AM'));
+                      }
+                    }}
+                    aria-label={`${period}, click to toggle`}
+                  >
                     <span>{period}</span>
                   </div>
                 </div>

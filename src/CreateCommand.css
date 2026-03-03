@@ -639,6 +639,7 @@
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 14px;
   background: #EEEEEE;
+  cursor: pointer;
 }
 
 .am-pm-chip span {
