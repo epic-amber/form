@@ -4,6 +4,21 @@ import { DatePickerPopup } from './DatePickerPopup';
 import { TimezonePopup } from './TimezonePopup';
 import { ScheduleTypePopup } from './ScheduleTypePopup';
 import { CommandExpandPopup } from './CommandExpandPopup';
+import { DocDot } from './DocDot';
+
+const DOCS = {
+  command:
+    'Text field for entering a command. Placeholder «Enter a command». Expand button on the right — click opens a modal with a larger field. OK saves, CANCEL/Escape close without saving. On RESET the field is cleared.',
+  scheduleType:
+    'Dropdown selector: Send now (immediate) or Scheduled time. With Send now only this field is shown. With Scheduled time — timezone, date, and time.',
+  timezone: 'Timezone selector field. Visible only when Scheduled time is selected.',
+  date:
+    'Date field DD.MM.YYYY. Click opens the calendar. On first show and RESET — today\'s date. Placeholder when empty. Visible only when Scheduled time is selected.',
+  time:
+    'Time field with manual input. 12-hour (with AM/PM) or 24-hour. On first show and RESET — current time. With 24-hour format the AM/PM chip is hidden. Visible only when Scheduled time is selected.',
+  reset:
+    'Resets the form: Command cleared, schedule type → Send now, date → today, time → current time, all popups close.',
+};
 
 type Device = { id: string; name: string };
 type Group = { id: string; name: string; count: number; color: string; devices: Device[] };
@@ -317,7 +332,9 @@ export function CreateCommand() {
 
         <div className="inputs-general">
           <div className="input-group">
-            <h3 className="section-title">Command</h3>
+            <h3 className="section-title">
+              Command <DocDot title="Command" content={DOCS.command} />
+            </h3>
             <div className="command-textarea-wrapper">
               <textarea
                 className="command-textarea"
@@ -339,10 +356,11 @@ export function CreateCommand() {
           <div className="input-group">
             <h3 className="section-title">Schedule</h3>
             <div className="schedule-inputs">
-              <div
-                ref={scheduleTypeInputRef}
-                className={`input-field schedule-type${scheduleTypeOpen ? ' schedule-type-open' : ''}`}
-                onClick={() => setScheduleTypeOpen(true)}
+              <div className="doc-field">
+                <div
+                  ref={scheduleTypeInputRef}
+                  className={`input-field schedule-type${scheduleTypeOpen ? ' schedule-type-open' : ''}`}
+                  onClick={() => setScheduleTypeOpen(true)}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => e.key === 'Enter' && setScheduleTypeOpen(true)}
@@ -352,9 +370,12 @@ export function CreateCommand() {
                 </span>
                 <DropdownIcon />
               </div>
+                <DocDot title="Send now / Scheduled time" content={DOCS.scheduleType} position="corner" />
+              </div>
 
               {scheduleType === 'scheduled' && (
                 <>
+              <div className="doc-field">
               <div
                 ref={timezoneInputRef}
                 className={`input-field timezone${timezoneOpen ? ' timezone-open' : ''}`}
@@ -371,8 +392,11 @@ export function CreateCommand() {
                 </div>
                 <DropdownIcon />
               </div>
+                <DocDot title="Timezone" content={DOCS.timezone} position="corner" />
+              </div>
 
               <div className="date-time-row">
+                <div className="doc-field doc-field--date">
                 <div
                   ref={dateInputRef}
                   className="date-input-wrapper"
@@ -388,12 +412,16 @@ export function CreateCommand() {
                     placeholder="DD.MM.YYYY"
                   />
                 </div>
+                <DocDot title="Date" content={DOCS.date} position="corner" />
+                </div>
+                <div className="doc-field doc-field--time">
                 <div className="time-input-wrapper">
                   <input
                     type="text"
                     className="time-value"
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
+                    placeholder="HH:MM"
                   />
                   <div
                     className="am-pm-chip"
@@ -414,6 +442,8 @@ export function CreateCommand() {
                   >
                     <span>{period}</span>
                   </div>
+                </div>
+                <DocDot title="Time" content={DOCS.time} position="corner" />
                 </div>
               </div>
                 </>
@@ -459,11 +489,14 @@ export function CreateCommand() {
       )}
 
       <div className="buttons-footer">
-        <button type="button" className="btn-reset" onClick={handleReset}>
-          RESET
-        </button>
+        <div className="doc-field">
+          <button type="button" className="btn-reset" onClick={handleReset}>
+            RESET
+          </button>
+          <DocDot title="Reset" content={DOCS.reset} position="corner" />
+        </div>
         <button type="button" className="btn-send">
-          SEND COMMAND
+          Schedule command
         </button>
       </div>
     </div>

@@ -531,6 +531,11 @@
   color: rgba(0, 0, 0, 0.4);
 }
 
+/* Doc dot anchors */
+.doc-field {
+  position: relative;
+}
+
 /* Date-time row - gap 20px (ga-5) per Figma */
 .date-time-row {
   display: flex;
@@ -660,7 +665,7 @@
 }
 
 .btn-reset {
-  padding: 0 var(--ga-2);
+  padding: 0 var(--ga-6);
   font-family: var(--font-roboto);
   font-weight: 500;
   font-size: 14px;

@@ -1,0 +1,61 @@
+.doc-dot-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.doc-dot-wrap--corner {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  margin-left: 0;
+}
+
+/* Fixed positioning overrides - applied via inline style when using createPortal */
+
+.doc-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+
+.doc-dot:hover {
+  opacity: 0.85;
+}
+
+.doc-dot-popup {
+  z-index: 1100;
+  min-width: 220px;
+  max-width: 320px;
+  max-height: min(400px, 60vh);
+  overflow-y: auto;
+  padding: 12px 14px;
+  background: var(--surface-bright);
+  border: 1px solid var(--opacity-13);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-3);
+  font-family: var(--font-roboto);
+}
+
+.doc-dot-popup-title {
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--opacity-87);
+  margin-bottom: 6px;
+}
+
+.doc-dot-popup-content {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--opacity-60);
+  white-space: pre-wrap;
+}
