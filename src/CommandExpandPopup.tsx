@@ -1,6 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import './CommandExpandPopup.css';
+import { DocDot } from './DocDot';
+
+const COMMAND_POPUP_DOC =
+  'Modal with enlarged command input field. OK saves changes to the main form. CANCEL, click on overlay, or Escape close without saving.';
 
 function CloseIcon() {
   return (
@@ -47,6 +51,7 @@ export function CommandExpandPopup({ value, onSave, onClose }: Props) {
       >
         <div className="command-expand-header">
           <h3 className="command-expand-title">Command</h3>
+          <DocDot title="Command" content={COMMAND_POPUP_DOC} position="corner" cornerOffsetRight={44} zIndex={2100} />
           <button type="button" className="close-btn" onClick={handleCancel} aria-label="Close">
             <CloseIcon />
           </button>
@@ -65,7 +70,7 @@ export function CommandExpandPopup({ value, onSave, onClose }: Props) {
             CANCEL
           </button>
           <button type="button" className="btn-send" onClick={handleOk}>
-            OK
+            SAVE
           </button>
         </div>
       </div>

@@ -1,6 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import './DatePickerPopup.css';
+import { DocDot } from './DocDot';
+
+const CALENDAR_DOC =
+  'Date picker calendar. Month navigation — left and right buttons. Click a day to select. OK applies and closes. CANCEL or click outside — close without changes. 5-week grid, days from adjacent months shown in gray.';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -158,6 +162,7 @@ export function DatePickerPopup({ value, onChange, onClose, anchorRef }: Props) 
         <button type="button" className="date-picker-nav-btn" onClick={nextMonth} aria-label="Next month">
           <ChevronRightIcon />
         </button>
+        <DocDot title="Calendar" content={CALENDAR_DOC} position="corner" />
       </div>
       <div className="date-picker-body">
         {WEEKDAYS.map((w) => (
